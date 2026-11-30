@@ -2,13 +2,19 @@
 "use client";
 
 import { useRef } from "react";
-
+import { usePathname } from "next/navigation";
 const HELPLINE = "+919891188400";
 const WHATSAPP_URL = "https://wa.me/919891188400?text=Hello+Cheque+Bounce+Advisor,+I+need+assistance+with+a+cheque+bounce+matter.+Please+contact+me+to+discuss+my+case.&utm_source=chatgpt.com";
 
 export default function CBAChatWidget() {
+  const pathname = usePathname();
+
   const callClicked = useRef(false);
   const whatsappClicked = useRef(false);
+
+  if (pathname === "/talk-to-best-cheque-bounce-lawyer") {
+    return null;
+  }
 
   const handleCallClick = (e) => {
     e.preventDefault();

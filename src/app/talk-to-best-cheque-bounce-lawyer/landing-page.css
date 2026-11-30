@@ -1,0 +1,813 @@
+
+.cba-landing {
+  --lp-red: #d71920;
+  --lp-red-dark: #b51218;
+  --lp-navy: #111827;
+  --lp-text: #172033;
+  --lp-muted: #667085;
+  --lp-border: #e5e7eb;
+  --lp-gold: #e5b72f;
+  background: #fff;
+  color: var(--lp-text);
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.cba-landing * {
+  box-sizing: border-box;
+}
+
+.cba-landing a {
+  text-decoration: none;
+}
+
+/* HERO */
+
+.cba-lp-hero {
+  width: 100%;
+  min-height: 680px;
+  padding-top: 130px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
+  align-items: center;
+  background: #fff;
+  overflow: hidden;
+}
+
+.cba-lp-hero-content {
+  width: 100%;
+  max-width: 760px;
+  padding-left: max(72px, calc((100vw - 1440px) / 2 + 40px));
+  padding-right: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cba-lp-label {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 27px;
+  padding: 9px 16px;
+  border: 1px solid rgba(215, 25, 32, 0.2);
+  border-radius: 999px;
+  color: var(--lp-red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.cba-lp-label span {
+  width: 7px;
+  height: 7px;
+  background: var(--lp-red);
+  border-radius: 50%;
+}
+
+.cba-lp-hero h1 {
+  margin: 0;
+  max-width: 700px;
+  color: var(--lp-navy);
+  font-size: clamp(52px, 5.2vw, 82px);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+}
+
+.cba-lp-hero h1 span,
+.cba-lp-section-heading h2 span,
+.cba-lp-why h2 span {
+  color: var(--lp-red);
+}
+
+.cba-lp-intro {
+  max-width: 590px;
+  margin: 25px 0 0;
+  color: var(--lp-muted);
+  font-size: 17px;
+  line-height: 1.75;
+  font-weight: 500;
+}
+
+/* BUTTONS */
+
+.cba-lp-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.cba-lp-call,
+.cba-lp-whatsapp {
+  min-height: 56px;
+  padding: 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border-radius: 999px;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cba-lp-call {
+  background: var(--lp-red);
+  box-shadow: 0 8px 22px rgba(215, 25, 32, 0.2);
+  position: relative;
+  animation: cba-call-pulse 2.5s infinite;
+}
+
+.cba-lp-call:hover {
+  background: var(--lp-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(215, 25, 32, 0.28);
+}
+
+.cba-lp-whatsapp {
+  background: #159b58;
+  box-shadow: 0 8px 22px rgba(21, 155, 88, 0.16);
+}
+
+.cba-lp-whatsapp:hover {
+  background: #10834a;
+  transform: translateY(-2px);
+}
+
+.cba-lp-call-icon,
+.cba-lp-whatsapp-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+@keyframes cba-call-pulse {
+  0%, 100% {
+    box-shadow: 0 8px 22px rgba(215, 25, 32, 0.2);
+  }
+  50% {
+    box-shadow: 0 8px 28px rgba(215, 25, 32, 0.4);
+  }
+}
+
+.cba-lp-trust {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 27px;
+  color: var(--lp-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cba-lp-trust span {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9f8ef;
+  color: #159b58;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.cba-lp-phone {
+  margin-top: 12px;
+  color: var(--lp-muted);
+  font-size: 14px;
+}
+
+.cba-lp-phone a {
+  color: var(--lp-navy);
+  font-weight: 800;
+}
+
+/* HERO IMAGE */
+
+.cba-lp-hero-image {
+  position: relative;
+  width: 100%;
+  height: 620px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cba-lp-image-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: 7%;
+  bottom: -115px;
+  border-radius: 50%;
+  background: rgba(215, 25, 32, 0.06);
+}
+
+.cba-lp-team-image {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 92%);
+  height: auto;
+  max-height: 610px;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* COMMON SECTIONS */
+
+.cba-lp-section {
+  padding: 100px 7%;
+}
+
+.cba-lp-section-heading {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.cba-lp-eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--lp-red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.cba-lp-section-heading h2,
+.cba-lp-why h2 {
+  margin: 0;
+  color: var(--lp-navy);
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.cba-lp-section-heading > p {
+  margin: 17px auto 0;
+  max-width: 650px;
+  color: var(--lp-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* HELP CARDS */
+
+.cba-lp-help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cba-lp-help-card {
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  border-radius: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cba-lp-help-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(17, 24, 39, 0.07);
+}
+
+.cba-lp-card-number {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0f0;
+  color: var(--lp-red);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cba-lp-help-card h3 {
+  margin: 24px 0 12px;
+  color: var(--lp-navy);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.cba-lp-help-card p {
+  margin: 0;
+  color: var(--lp-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* WHY CBA */
+
+.cba-lp-why {
+  padding: 90px 9%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 70px;
+  background: #f8f9fb;
+}
+
+.cba-lp-why-content {
+  max-width: 650px;
+}
+
+.cba-lp-why-content > p {
+  margin: 23px 0;
+  color: var(--lp-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.cba-lp-why-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0 30px;
+}
+
+.cba-lp-why-content li {
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--lp-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cba-lp-why-content li::before {
+  content: "✓";
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7f7ed;
+  color: #159b58;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.cba-lp-why-button {
+  width: fit-content;
+}
+
+.cba-lp-contact-card {
+  padding: 42px;
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(17, 24, 39, 0.05);
+}
+
+.cba-lp-contact-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0f0;
+  color: var(--lp-red);
+  border-radius: 16px;
+  font-size: 25px;
+}
+
+.cba-lp-contact-card > span {
+  display: block;
+  margin-top: 26px;
+  color: var(--lp-red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.cba-lp-contact-card h3 {
+  margin: 12px 0;
+  color: var(--lp-navy);
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+.cba-lp-contact-card p {
+  color: var(--lp-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cba-lp-contact-card > a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--lp-red);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* PROCESS */
+
+.cba-lp-process {
+  background: #fff;
+}
+
+.cba-lp-process-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.cba-lp-process-step {
+  text-align: center;
+  padding: 20px;
+}
+
+.cba-lp-process-step > span {
+  width: 55px;
+  height: 55px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(215, 25, 32, 0.25);
+  border-radius: 50%;
+  color: var(--lp-red);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cba-lp-process-step h3 {
+  margin: 20px 0 10px;
+  color: var(--lp-navy);
+  font-size: 19px;
+}
+
+.cba-lp-process-step p {
+  max-width: 270px;
+  margin: 0 auto;
+  color: var(--lp-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FAQ */
+
+.cba-lp-faq {
+  background: #f8f9fb;
+}
+
+.cba-lp-faq-list {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.cba-lp-faq-item {
+  margin-bottom: 13px;
+  padding: 0 23px;
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  border-radius: 13px;
+}
+
+.cba-lp-faq-item summary {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  color: var(--lp-navy);
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.cba-lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.cba-lp-faq-item summary span {
+  color: var(--lp-red);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.cba-lp-faq-item[open] summary span {
+  transform: rotate(45deg);
+}
+
+.cba-lp-faq-item p {
+  margin: 0;
+  padding: 0 0 22px;
+  color: var(--lp-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FINAL CTA */
+
+.cba-lp-final-cta {
+  padding: 85px 7%;
+  text-align: center;
+  background: #fff;
+}
+
+.cba-lp-final-cta > span {
+  color: var(--lp-red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.cba-lp-final-cta h2 {
+  max-width: 750px;
+  margin: 18px auto 12px;
+  color: var(--lp-navy);
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.cba-lp-final-cta p {
+  color: var(--lp-muted);
+  font-size: 15px;
+}
+
+.cba-lp-final-actions {
+  justify-content: center;
+}
+
+/* DISCLAIMER */
+
+.cba-lp-disclaimer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 25px 35px;
+  color: #8a909b;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* MOBILE CTA */
+
+.cba-lp-mobile-bar {
+  display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .cba-lp-hero {
+    grid-template-columns: 1fr 0.85fr;
+    min-height: 600px;
+  }
+
+  .cba-lp-hero-content {
+    padding-left: 40px;
+    padding-right: 15px;
+  }
+
+  .cba-lp-hero-image {
+    height: 550px;
+  }
+
+  .cba-lp-hero h1 {
+    font-size: clamp(46px, 5.5vw, 65px);
+  }
+
+  .cba-lp-section {
+    padding: 75px 5%;
+  }
+
+  .cba-lp-why {
+    padding: 75px 6%;
+    gap: 35px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .cba-landing {
+    padding-bottom: 68px;
+  }
+
+  .cba-lp-hero {
+    min-height: auto;
+    padding-top: 150px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cba-lp-hero-content {
+    padding: 15px 22px 0;
+    align-items: flex-start;
+  }
+
+  .cba-lp-label {
+    margin-bottom: 22px;
+    padding: 8px 13px;
+    font-size: 10px;
+  }
+
+  .cba-lp-hero h1 {
+    font-size: clamp(43px, 11vw, 60px);
+    line-height: 1.02;
+  }
+
+  .cba-lp-intro {
+    margin-top: 19px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .cba-lp-actions {
+    width: 100%;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .cba-lp-call,
+  .cba-lp-whatsapp {
+    min-height: 51px;
+    padding: 0 17px;
+    font-size: 13px;
+  }
+
+  .cba-lp-trust {
+    margin-top: 21px;
+    font-size: 12px;
+  }
+
+  .cba-lp-phone {
+    font-size: 13px;
+  }
+
+  .cba-lp-hero-image {
+    height: 360px;
+    min-height: 0;
+    margin-top: 15px;
+  }
+
+  .cba-lp-image-glow {
+    width: 330px;
+    height: 330px;
+    right: auto;
+    bottom: -85px;
+  }
+
+  .cba-lp-team-image {
+    width: 100%;
+    max-height: 355px;
+  }
+
+  .cba-lp-section {
+    padding: 65px 22px;
+  }
+
+  .cba-lp-section-heading {
+    margin-bottom: 32px;
+  }
+
+  .cba-lp-section-heading h2,
+  .cba-lp-why h2 {
+    font-size: 31px;
+  }
+
+  .cba-lp-section-heading > p {
+    font-size: 14px;
+  }
+
+  .cba-lp-help-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cba-lp-help-card {
+    padding: 25px;
+  }
+
+  .cba-lp-help-card h3 {
+    margin-top: 18px;
+    font-size: 18px;
+  }
+
+  .cba-lp-why {
+    padding: 65px 22px;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .cba-lp-why-content > p {
+    font-size: 14px;
+  }
+
+  .cba-lp-why-content li {
+    font-size: 14px;
+  }
+
+  .cba-lp-contact-card {
+    padding: 30px;
+  }
+
+  .cba-lp-contact-card h3 {
+    font-size: 24px;
+  }
+
+  .cba-lp-process-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cba-lp-process-step {
+    padding: 15px 5px;
+  }
+
+  .cba-lp-faq-item {
+    padding: 0 16px;
+  }
+
+  .cba-lp-faq-item summary {
+    min-height: 62px;
+    font-size: 13px;
+  }
+
+  .cba-lp-faq-item p {
+    font-size: 13px;
+  }
+
+  .cba-lp-final-cta {
+    padding: 65px 22px;
+  }
+
+  .cba-lp-final-cta h2 {
+    font-size: 31px;
+  }
+
+  .cba-lp-final-actions {
+    justify-content: center;
+  }
+
+  .cba-lp-mobile-bar {
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    padding: 10px 12px;
+    background: #fff;
+    border-top: 1px solid var(--lp-border);
+    box-shadow: 0 -5px 20px rgba(17, 24, 39, 0.08);
+  }
+
+  .cba-lp-mobile-bar a {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .cba-lp-mobile-bar a:first-child {
+    background: var(--lp-red);
+  }
+
+  .cba-lp-mobile-bar a:last-child {
+    background: #159b58;
+  }
+
+  .cba-lp-disclaimer {
+    padding: 20px 20px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cba-lp-call {
+    animation: none;
+  }
+
+  .cba-lp-call,
+  .cba-lp-whatsapp,
+  .cba-lp-help-card {
+    transition: none;
+  }
+}
