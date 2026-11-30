@@ -62,7 +62,7 @@ export default function TalkToBestChequeBounceLawyer() {
           <h1>
             Cheque Bounced?
             <br />
-            <span>Don't Panic.</span>
+            <span>Don&apos;t Panic.</span>
           </h1>
 
           <p className="cba-lp-intro">
@@ -129,7 +129,7 @@ export default function TalkToBestChequeBounceLawyer() {
           <h2>
             Facing a Cheque Bounce Problem?
             <br />
-            <span>Let's Understand Your Situation.</span>
+            <span>Let&apos;s Understand Your Situation.</span>
           </h2>
           <p>
             A bounced cheque can create financial and legal concerns.
@@ -205,7 +205,7 @@ export default function TalkToBestChequeBounceLawyer() {
         <div className="cba-lp-contact-card">
           <div className="cba-lp-contact-icon">☎</div>
           <span>NEED ASSISTANCE?</span>
-          <h3>Let's Talk About Your Matter.</h3>
+          <h3>Let&apos;s Talk About Your Matter.</h3>
           <p>Speak with our team to discuss your concern.</p>
           <a href={CALL_URL}>{PHONE}</a>
         </div>
