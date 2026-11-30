@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import "./landing-page.css";
+import LandingLeadForm from "@/components/LandingLeadForm";
 
 const PHONE = "9891188400";
 const CALL_URL = `tel:${PHONE}`;
@@ -121,7 +122,7 @@ export default function TalkToBestChequeBounceLawyer() {
           />
         </div>
       </section>
-
+<LandingLeadForm />
       {/* INTRODUCTION */}
       <section className="cba-lp-section cba-lp-introduction">
         <div className="cba-lp-section-heading">
