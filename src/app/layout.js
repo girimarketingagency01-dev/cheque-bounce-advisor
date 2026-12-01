@@ -7,6 +7,7 @@ import CBAChatWidget from "@/components/CBAChatWidget";
 import Script from "next/script";
 import LeadPopup from "@/components/LeadPopup";
 import IPTracker from "@/components/IPTracker";
+import ClarityTracker from "@/components/ClarityTracker";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -106,6 +107,7 @@ window.gtag_report_form_conversion = function(conversionLabel) {
 
         <Header />
         <IPTracker />
+        <ClarityTracker />
         <main>{children}</main>
 
         <Footer />
