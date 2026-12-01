@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import CBAChatWidget from "@/components/CBAChatWidget";
 import Script from "next/script";
 import LeadPopup from "@/components/LeadPopup";
+import IPTracker from "@/components/IPTracker";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -104,7 +105,7 @@ window.gtag_report_form_conversion = function(conversionLabel) {
         </Script>
 
         <Header />
-
+        <IPTracker />
         <main>{children}</main>
 
         <Footer />
