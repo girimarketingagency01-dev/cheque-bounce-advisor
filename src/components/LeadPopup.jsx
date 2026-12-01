@@ -71,8 +71,10 @@ export default function LeadPopup() {
       setSuccess(true);
       sessionStorage.setItem("cbaPopupDismissed", "true");
 
-      // Google Ads form conversion can be connected here
-      // after confirming the correct conversion label.
+      // Google Ads Popup Form Conversion
+if (typeof window.gtag_report_form_conversion === "function") {
+  window.gtag_report_form_conversion("IcrPCOm3gMMdEJW77fxC");
+}
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
     } finally {

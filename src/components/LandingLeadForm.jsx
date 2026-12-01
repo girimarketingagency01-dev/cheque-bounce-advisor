@@ -52,8 +52,14 @@ export default function LandingLeadForm() {
       }
 
       setSuccess(true);
-      setName("");
-      setPhone("");
+
+// Google Ads Landing Page Form Conversion
+if (typeof window.gtag_report_form_conversion === "function") {
+  window.gtag_report_form_conversion("58ehCJ-LgMMdEJW77fxC");
+}
+
+setName("");
+setPhone("");
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
     } finally {
