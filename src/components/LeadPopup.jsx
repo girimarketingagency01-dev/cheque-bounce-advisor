@@ -91,7 +91,7 @@ if (typeof window.gtag_report_form_conversion === "function") {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cba-popup-title"
-      >
+      > 
         {showClose && (
           <button
             type="button"

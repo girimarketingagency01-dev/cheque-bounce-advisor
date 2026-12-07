@@ -24,6 +24,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+  <meta name="monetag" content="70217990688199e9aa330821965e7049" />
+</head>
       <body className={`${manrope.variable}`}>
         <Script
           async
