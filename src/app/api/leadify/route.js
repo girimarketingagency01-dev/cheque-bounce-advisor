@@ -1,6 +1,180 @@
-
 import { google } from "googleapis";
-import { randomUUID } from "crypto";
+import { randomUUID, createHash } from "crypto";
+
+function parseFields(fields) {
+  if (!fields) return {};
+
+  if (typeof fields === "object") {
+    return fields;
+  }
+
+  try {
+    return JSON.parse(fields);
+  } catch {
+    return {};
+  }
+}
+
+function sha256(value) {
+  return createHash("sha256")
+    .update(value)
+    .digest("hex");
+}
+
+function normalizePhone(phone) {
+  let digits = String(phone || "").replace(/\D/g, "");
+
+  // Indian 10-digit mobile number
+  if (digits.length === 10) {
+    digits = `91${digits}`;
+  }
+
+  return digits;
+}
+
+function getCookie(request, cookieName) {
+  const cookies = request.headers.get("cookie") || "";
+
+  const cookie = cookies
+    .split(";")
+    .map((item) => item.trim())
+    .find((item) => item.startsWith(`${cookieName}=`));
+
+  return cookie ? cookie.substring(cookieName.length + 1) : "";
+}
+
+async function sendMetaCapiEvent(lead, request, eventId) {
+  const accessToken = process.env.META_ACCESS_TOKEN;
+  const datasetId = process.env.META_DATASET_ID;
+
+  if (!accessToken || !datasetId) {
+    console.warn("Meta CAPI: Missing environment configuration.");
+    return false;
+  }
+
+  const nestedLead =
+    lead.data && typeof lead.data === "object"
+      ? { ...lead.data, ...lead }
+      : lead;
+
+  const fields = parseFields(nestedLead.fields);
+
+  const name =
+    nestedLead.name ||
+    nestedLead.fullName ||
+    nestedLead.contactPerson ||
+    nestedLead.customerName ||
+    fields.name ||
+    fields.fullName ||
+    fields.contactPerson ||
+    fields.customerName ||
+    "";
+
+  const phone = normalizePhone(
+    nestedLead.phone ||
+    nestedLead.mobile ||
+    fields.phone ||
+    fields.mobile ||
+    ""
+  );
+
+  const email = String(
+    nestedLead.email || fields.email || ""
+  )
+    .trim()
+    .toLowerCase();
+
+  const userData = {
+    client_user_agent: request.headers.get("user-agent") || "",
+  };
+
+  if (phone) {
+    userData.ph = [sha256(phone)];
+  }
+
+  if (email) {
+    userData.em = [sha256(email)];
+  }
+
+  const firstName = String(name).trim().split(/\s+/)[0];
+
+  if (
+    firstName &&
+    !["website", "unknown", "na"].includes(firstName.toLowerCase())
+  ) {
+    userData.fn = [sha256(firstName.toLowerCase())];
+  }
+
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  const clientIp =
+    forwardedFor?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip");
+
+  if (clientIp) {
+    userData.client_ip_address = clientIp;
+  }
+
+  const fbp = getCookie(request, "_fbp");
+  const fbc = getCookie(request, "_fbc");
+
+  if (fbp) userData.fbp = fbp;
+  if (fbc) userData.fbc = fbc;
+
+  const eventSourceUrl =
+    nestedLead.page_url || request.url;
+
+  const payload = {
+    data: [
+      {
+        event_name: "Lead",
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: eventId,
+        action_source: "website",
+        event_source_url: eventSourceUrl,
+        user_data: userData,
+        custom_data: {
+          form_name: nestedLead.form_name || "Website Form",
+          source: nestedLead.source || "Website",
+        },
+      },
+    ],
+  };
+
+  try {
+    const metaResponse = await fetch(
+      `https://graph.facebook.com/v25.0/${datasetId}/events?access_token=${encodeURIComponent(accessToken)}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+      }
+    );
+
+    const metaResult = await metaResponse.json();
+
+    if (!metaResponse.ok) {
+      console.error(
+        "Meta CAPI Error:",
+        metaResult?.error?.message || "Meta event was rejected."
+      );
+
+      return false;
+    }
+
+    console.log(
+      "Meta CAPI Lead Event Accepted:",
+      metaResult.events_received
+    );
+
+    return true;
+  } catch (error) {
+    console.error("Meta CAPI Connection Error:", error.message);
+    return false;
+  }
+}
 
 async function saveToGoogleSheets(lead) {
   const auth = new google.auth.GoogleAuth({
@@ -121,6 +295,16 @@ export async function POST(request) {
       });
     }
 
+    // Meta Conversions API
+    const metaEventId = randomUUID();
+
+    const metaSent = await sendMetaCapiEvent(
+      lead,
+      request,
+      metaEventId
+    );
+
+    // Google Sheets
     try {
       await saveToGoogleSheets(lead);
 
@@ -128,6 +312,8 @@ export async function POST(request) {
         {
           ...data,
           sheetsSaved: true,
+          metaSent,
+          metaEventId,
         },
         {
           status: response.status,
@@ -140,6 +326,8 @@ export async function POST(request) {
         {
           ...data,
           sheetsSaved: false,
+          metaSent,
+          metaEventId,
         },
         {
           status: response.status,
