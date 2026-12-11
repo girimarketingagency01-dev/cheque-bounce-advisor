@@ -53,6 +53,11 @@ export default function LandingLeadForm() {
 
       setSuccess(true);
 
+// Meta Pixel - Successful Lead Event
+if (typeof window.fbq === "function") {
+  window.fbq("track", "Lead");
+}
+
 // Google Ads Landing Page Form Conversion
 if (typeof window.gtag_report_form_conversion === "function") {
   window.gtag_report_form_conversion("58ehCJ-LgMMdEJW77fxC");
