@@ -1,7 +1,9 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import "./LeadPopup.css";
 
 export default function LeadPopup() {
@@ -12,26 +14,85 @@ export default function LeadPopup() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
+  const pathname = usePathname();
+  const popupTimerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const isOpenRef = useRef(false);
+  const hasTriggeredActivityRef = useRef(false);
+
   useEffect(() => {
-    if (sessionStorage.getItem("cbaPopupDismissed")) return;
+    if (sessionStorage.getItem("cbaPopupSubmitted")) return;
 
-    const openTimer = setTimeout(() => {
+    const openPopup = () => {
+      if (
+        isOpenRef.current ||
+        sessionStorage.getItem("cbaPopupSubmitted")
+      ) return;
+
+      isOpenRef.current = true;
       setIsOpen(true);
+      setShowClose(false);
 
-      const closeTimer = setTimeout(() => {
+      sessionStorage.setItem("cbaPopupShown", "true");
+
+      closeTimerRef.current = setTimeout(() => {
         setShowClose(true);
-      }, 3000);
+      }, 1000);
+    };
 
-      // Cleanup the delayed close timer.
-      return () => clearTimeout(closeTimer);
-    }, 3000);
+    const scheduleRandomPopup = () => {
+      if (popupTimerRef.current) {
+        clearTimeout(popupTimerRef.current);
+      }
 
-    return () => clearTimeout(openTimer);
-  }, []);
+      const randomDelay =
+        Math.floor(Math.random() * (5 * 60 * 1000 - 2 * 60 * 1000 + 1)) +
+        2 * 60 * 1000;
+
+      popupTimerRef.current = setTimeout(() => {
+        openPopup();
+      }, randomDelay);
+    };
+
+    // First popup after 2 seconds
+    if (!sessionStorage.getItem("cbaPopupShown")) {
+      popupTimerRef.current = setTimeout(openPopup, 2000);
+    } else {
+      scheduleRandomPopup();
+    }
+
+    return () => {
+      clearTimeout(popupTimerRef.current);
+      clearTimeout(closeTimerRef.current);
+    };
+  }, [pathname]);
 
   const closePopup = () => {
     setIsOpen(false);
-    sessionStorage.setItem("cbaPopupDismissed", "true");
+    setShowClose(false);
+    isOpenRef.current = false;
+
+    // Schedule the next popup randomly
+    sessionStorage.setItem("cbaPopupShown", "true");
+
+    const randomDelay =
+      Math.floor(Math.random() * (5 * 60 * 1000 - 2 * 60 * 1000 + 1)) +
+      2 * 60 * 1000;
+
+    clearTimeout(popupTimerRef.current);
+
+    popupTimerRef.current = setTimeout(() => {
+      if (!sessionStorage.getItem("cbaPopupSubmitted")) {
+        setIsOpen(true);
+        isOpenRef.current = true;
+
+        setShowClose(false);
+
+        closeTimerRef.current = setTimeout(() => {
+          setShowClose(true);
+        }, 1000);
+      }
+    }, randomDelay);
   };
 
   const handleSubmit = async (e) => {
@@ -69,12 +130,13 @@ export default function LeadPopup() {
       }
 
       setSuccess(true);
-      sessionStorage.setItem("cbaPopupDismissed", "true");
+      sessionStorage.setItem("cbaPopupSubmitted", "true");
 
-      // Google Ads Popup Form Conversion
-if (typeof window.gtag_report_form_conversion === "function") {
-  window.gtag_report_form_conversion("IcrPCOm3gMMdEJW77fxC");
-}
+      clearTimeout(popupTimerRef.current);
+
+      if (typeof window.gtag_report_form_conversion === "function") {
+        window.gtag_report_form_conversion("IcrPCOm3gMMdEJW77fxC");
+      }
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
     } finally {
@@ -91,7 +153,7 @@ if (typeof window.gtag_report_form_conversion === "function") {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cba-popup-title"
-      > 
+      >
         {showClose && (
           <button
             type="button"
